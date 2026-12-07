@@ -1,0 +1,65 @@
+<% layout('./layout/boilerplate') -%>
+
+<div class="row">
+    <div class="col-8 offset-2">
+        <h3 class="my-3">Edit Listing</h3>
+        <form class="needs-validation" action="/listing/<%= listing._id %>?_method=PUT" method="post" novalidate enctype="multipart/form-data">
+            <div class="form-floating mb-3">
+                <input type="text" name="listing[title]" class="form-control" id="title"
+                    value="<%= listing.title %>" placeholder="Add a catchy title" required>
+                <label for="title">Title</label>
+                <div class="invalid-feedback">
+                    Please provide a valid title.
+                </div>
+            </div>
+            <div class="form-floating mb-3">
+                <textarea class="form-control" placeholder="Leave a description here" id="description"
+                    name="listing[description]" required style="height: 80px"><%= listing.description %></textarea>
+                <label for="description">Description</label>
+                <div class="invalid-feedback">
+                    Please provide a valid description.
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <input class="form-control py-3 px-4" name="listing[image]" type="file" id="image">
+            </div>
+
+            <div class="row">
+                <div class="mb-3 col-md-4">
+                    <div class="form-floating">
+                        <input type="number" name="listing[price]" class="form-control" id="price" placeholder="1200"
+                           min="0" step="100"  value="<%= listing.price %>" required>
+                        <label for="price">Price</label>
+                        <div class="invalid-feedback">
+                            Please provide a valid price.
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3 col-md-8">
+
+                    <div class="form-floating">
+                        <input type="text" name="listing[country]" class="form-control" id="country"
+                            value="<%= listing.country %>" placeholder="India" required>
+                        <label for="country">Country</label>
+                        <div class="invalid-feedback">
+                            Please provide a valid country.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" name="listing[location]" class="form-control" id="location"
+                    value="<%= listing.location %>" placeholder="Surat,Gujarat" required>
+                <label for="location">Location</label>
+                <div class="invalid-feedback">
+                    Please provide a valid location.
+                </div>
+            </div>
+
+            <a href="/listing/<%= listing._id %>" class="btn btn-dark me-3">Cancel</a>
+            <button type="submit" class="btn btn-primary bg-maroon">Edit</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,74 @@
+* {
+    font-family: "Scoutie Sans", sans-serif;
+}
+
+:root {
+    --maroon-color: linear-gradient(135deg, #C94D6D 0%, #972F48 45%, #751F3A 100%);
+}
+
+a {
+    text-decoration: none;
+}
+
+.text-maroon {
+    background: var(--maroon-color);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.bg-maroon {
+    background: var(--maroon-color);
+    border-color: var(--maroon-color);
+}
+
+.bg-maroon:hover {
+    background: linear-gradient(135deg, #D45A78 0%, #A52F4D 45%, #64182F 100%);
+    border-color: var(--maroon-color);
+}
+
+.nav-link:hover {
+    background: var(--maroon-color);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.filter-container {
+    scrollbar-width: thin;
+    scrollbar-color: #999 transparent;
+}
+
+.filter-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.filter-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.filter {
+    flex: 0 0 auto;
+    text-align: center;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+}
+
+.filter:hover {
+    opacity: 1;
+}
+
+.filter p {
+    font-size: 0.8rem;
+    margin-bottom: 3px;
+}
+
+.card-img-overlay {
+    transition: opacity 0.3s ease, background-color 0.3s ease;
+}
+
+.card-img-overlay:hover {
+    opacity: 0.2;
+    background-color: #fff;
+}

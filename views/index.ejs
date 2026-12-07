@@ -1,0 +1,99 @@
+<% layout('./layout/boilerplate') -%>
+
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 px-3 pt-4 mb-3 w-100">
+    <div class="d-flex gap-5 overflow-x-auto filter-container w-100">
+        <div class="filter">
+            <i class="fa-solid fa-fire fs-3"></i>
+            <p>Trending</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-bed-pulse fs-3"></i>
+            <p>Rooms</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-mountain-city fs-3"></i>
+            <p>Iconic Cities</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-mountain fs-3"></i>
+            <p>Mountain</p>
+        </div>
+        <div class="filter">
+            <i class="fa-brands fa-fort-awesome fs-3"></i>
+            <p>Castles</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-person-swimming fs-3"></i>
+            <p>Amazing Pools</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-campground fs-3"></i>
+            <p>Camping</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-cow fs-3"></i>
+            <p>Farms</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-snowflake fs-3"></i>
+            <p>Arctic</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-igloo fs-3"></i>
+            <p>Domes</p>
+        </div>
+         <div class="filter">
+            <i class="fa-solid fa-sailboat fs-3"></i>
+            <p>Boats</p>
+        </div>
+    </div>
+
+    <div class="d-flex align-items-center justify-content-between border rounded-3 px-3 pe-2 py-2 shadow-sm" style="height: 40px;">
+        <label class="form-check-label text-nowrap mb-0" for="taxSwitch">
+            Display total after taxes
+        </label>
+        <div class="form-check form-switch mb-0 ms-2">
+            <input class="form-check-input" type="checkbox" role="switch" id="taxSwitch">
+        </div>
+    </div>
+</div>
+
+
+<% if(listings && listings.length > 0) { %>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-4 p-3 pt-0">
+        <% for (const listing of listings) { %>
+            <a href="/listing/<%= listing._id %>">
+                <div class="card border-0 col mb-1">
+                    <img src="<%= listing.image.url %>" class="card-img-top w-100 rounded-3"
+                        style="height: 18rem; object-fit: cover;">
+                    <div class="card-img-overlay"></div>
+                    <div class="card-body p-0 pt-1">
+                        <h6 class="card-title mb-1 fw-semibold">
+                            <%= listing.title %>
+                        </h6>
+                        <p class="card-text fw-medium price" style="font-size: 15px;" data-price="<%= listing.price %>">
+                            ₹<%= listing.price.toLocaleString("en-IN") %>/night
+                        </p>
+                    </div>
+                </div>
+            </a>
+            <% } %>
+    </div>
+<% } else { %>
+    <div class="row mt-3">
+        <div class="col-8 offset-2 text-center">
+            <div class="">
+                <img src="/image/world.png" alt="world" width="120">
+            </div>
+            <h1>Stay Not Found</h1>
+            <p class="text-secondary fs-6">
+                Sorry, we couldn’t find this stay. It may have been removed or is no longer available.
+            </p>
+            <a href="/" class="btn btn-primary bg-maroon px-4">
+                Clear
+            </a>
+        </div>
+    </div>
+<% } %>
+
+<script src="/js/taxswitch.js"></script>

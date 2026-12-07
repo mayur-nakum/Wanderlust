@@ -1,0 +1,134 @@
+<% layout('./layout/boilerplate') -%>
+
+<script>
+    const mapToken = "<%= process.env.MAP_TOKEN %>" ;
+    const listing = <%- JSON.stringify(listing) %> ;
+</script>
+
+<div class="row">
+    <div class="col-10 offset-1 col-md-8 offset-md-2">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center my-3">
+            <h3>
+                <%= listing.title %>
+            </h3>
+            <p class="card-text fw-medium text-maroon fw-semibold fs-4 price">
+                ₹<%= listing.price.toLocaleString("en-IN") %>/night
+            </p>
+        </div>
+        <div class="card border-0 mb-2">
+            <img src="<%= listing.image.url  %>" class="card-img-top w-100 rounded-3"
+                style="max-height: 25rem; object-fit: cover;">
+            <div class="card-body p-0 pt-2">
+                <p class="text-body-secondary fst-italic mb-2">
+                    Created by <%= listing.owner.username %>
+                </p>
+                <p>
+                    <%= listing.description %>
+                </p>
+            </div>
+        </div>
+        <div class="d-flex gap-3">
+                <% if(currUser && currUser._id.equals(listing.owner._id)) { %>
+                    <a href="/listing/<%= listing._id %>/edit" class="btn btn-primary bg-maroon">
+                        Edit
+                    </a>
+                    <form method="post" action="/listing/<%= listing._id %>?_method=DELETE">
+                        <button type="submit" class="btn btn-dark">Delete</button>
+                    </form>
+                <% } %>
+                <%if (currUser) { %>
+                    <button class="btn btn-primary ms-auto" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                        <i class="fa-solid fa-ranking-star"></i>
+                    </button>
+                <% } %>
+            </div>
+        
+        <% if (listing.reviews.length) { %>
+            <hr class="text-dark border-2 mb-2">
+            <div class="fs-5 fw-semibold mb-3">Reviews</div>
+        <% } %>
+
+        <% for (review of listing.reviews) { %>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="card-title fw-semibold mb-1"><%= review.author.username[0].toUpperCase() + review.author.username.slice(1) %></h5>
+                        <div class="d-flex align-items-center gap-2">
+                            <p class="starability-result mb-2" data-rating="<%= review.rating %>">
+                                Rated: <%= review.rating %> stars
+                            </p>
+                            <% if(currUser && review.author._id.equals(currUser._id)) { %> 
+                                <form action="/listing/<%= listing._id%>/reviews/<%= review._id %>?_method=DELETE" method="post">
+                                    <button class="btn btn-light text-danger" type="submit"><i class="fa-solid fa-trash-can"></i></button>
+                                </form>
+                            <% } %>
+                        </div>
+                    </div>
+                    <p class="card-text fst-italic text-body-secondary">
+                        <%= review.comment %>
+                    </p>
+                </div>
+            </div>
+        <% } %>
+        
+        <h3 class="text-center mb-3 mt-5">Where you'll be</h3>
+        <div id="map" class="rounded-3 shadow-sm" style="height: 400px;"></div>
+    </div>
+</div>
+
+<%if (currUser) { %>
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">
+                        Leave a Review
+                    </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="/listing/<%= listing._id %>/reviews" method="post" class="needs-validation" novalidate>
+                    <div class="modal-body">
+                        <fieldset class="starability-coinFlip">
+                            <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked aria-label="No rating." />
+                            <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+                            <label for="first-rate1" title="Terrible">1 star</label>
+                            <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+                            <label for="first-rate2" title="Not good">2 stars</label>
+                            <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+                            <label for="first-rate3" title="Average">3 stars</label>
+                            <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+                            <label for="first-rate4" title="Very good">4 stars</label>
+                            <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+                            <label for="first-rate5" title="Amazing">5 stars</label>
+                        </fieldset>
+
+                        <div class="form-floating">
+                            <textarea class="form-control" name="review[comment]" placeholder="Leave a comment here"
+                                style="height: 70px" id="comment" required></textarea>
+                            <label for="comment">Comment</label>
+                            <div class="invalid-feedback">
+                                Please provide a valid comment.
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-dark" data-bs-dismiss="modal">
+                            Close
+                        </button>
+
+                        <button type="submit" class="btn btn-primary bg-maroon">
+                            Save
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+<% } %>
+
+<script src="/js/mapbox.js"></script>
